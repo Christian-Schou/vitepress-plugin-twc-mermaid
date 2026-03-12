@@ -1,7 +1,7 @@
 {
-  "name": "vitepress-plugin-mermaid",
-  "version": "2.0.17",
-  "description": "Add mermaid support for Vitepress",
+  "name": "vitepress-plugin-twc-mermaid",
+  "version": "1.0.0",
+  "description": "A plugin to add mermaid support for Vitepress with cool features.",
   "type": "module",
   "types": "./dist/index.d.ts",
   "scripts": {
@@ -13,43 +13,42 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/emersonbottero/vitepress-plugin-mermaid.git"
+    "url": "git+https://github.com/Christian-Schou/vitepress-plugin-twc-mermaid.git"
   },
   "files": [
     "dist"
   ],
-  "main": "./dist/vitepress-plugin-mermaid.umd.js",
-  "module": "./dist/vitepress-plugin-mermaid.es.mjs",
+  "main": "./dist/vitepress-plugin-twc-mermaid.umd.js",
+  "module": "./dist/vitepress-plugin-twc-mermaid.es.mjs",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/vitepress-plugin-mermaid.es.mjs",
-      "require": "./dist/vitepress-plugin-mermaid.umd.js"
+      "import": "./dist/vitepress-plugin-twc-mermaid.es.mjs",
+      "require": "./dist/vitepress-plugin-twc-mermaid.umd.js"
     },
     "./Mermaid.vue": "./dist/Mermaid.vue",
-    "./DragMermaid.vue": "./dist/DragMermaid.vue"
+    "./DragMermaid.vue": "./dist/DragMermaid.vue",
+    "./MermaidPreview.vue": "./dist/MermaidPreview.vue"
   },
   "keywords": [
     "vitepress",
     "mermaid"
   ],
-  "author": "Emerson Bottero",
+  "author": "Christian Schou Køster",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/emersonbottero/vitepress-plugin-mermaid/issues"
+    "url": "https://github.com/Christian-Schou/vitepress-plugin-twc-mermaid/issues"
   },
-  "homepage": "https://github.com/emersonbottero/vitepress-plugin-mermaid#readme",
+  "homepage": "https://github.com/Christian-Schou/vitepress-plugin-twc-mermaid#readme",
   "peerDependencies": {
-    "mermaid": "10 || 11",
-    "vitepress": "^1.0.0 || ^1.0.0-alpha"
-  },
-  "optionalDependencies": {
-    "@mermaid-js/mermaid-mindmap": "^9.3.0"
+    "mermaid": "^11.0.0",
+    "vitepress": ">=2.0.0-alpha.0"
   },
   "devDependencies": {
-    "vite-plugin-dts": "^3.0.3",
-    "vite-plugin-static-copy": "^0.13.1",
-    "vitepress": "^1.0.0",
-    "vite": "5"
+    "vite-plugin-dts": "^4.0.0",
+    "vite-plugin-static-copy": "^3.0.0",
+    "vitepress": "2.0.0-alpha.16",
+    "vite": "^7.0.0",
+    "mermaid": "^11.0.0"
   }
 }

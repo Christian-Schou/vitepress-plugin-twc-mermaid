@@ -11,7 +11,7 @@ export default withMermaid(
     lang: "en-US",
     title: "VitePress Plugin Mermaid",
     description: "Mermaid support for vitepress",
-    base: "/vitepress-plugin-mermaid/",
+    base: "/vitepress-plugin-twc-mermaid/",
     lastUpdated: true,
 
     themeConfig: {
@@ -24,13 +24,13 @@ export default withMermaid(
       socialLinks: [
         {
           icon: "github",
-          link: "https://github.com/emersonbottero/vitepress-plugin-mermaid",
+          link: "https://github.com/Christian-Schou/vitepress-plugin-twc-mermaid",
         },
       ],
 
       footer: {
         message: "Released under the MIT License.",
-        copyright: "Copyright © 2021-present Emerson Bottero",
+        copyright: "Copyright © 2026-present Christian Schou Køster",
       },
     },
   })
