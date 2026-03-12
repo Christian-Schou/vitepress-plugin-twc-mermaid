@@ -13,17 +13,25 @@ export default defineConfig({
           src: "src/Mermaid.vue",
           dest: "./",
         },
-         {
+        {
           src: "src/DragMermaid.vue",
+          dest: "./",
+        },
+        {
+          src: "src/MermaidPreview.vue",
           dest: "./",
         },
         {
           src: "src/mermaid.ts",
           dest: "./",
         },
+        {
+          src: "src/composables/useDragZoom.ts",
+          dest: "./composables/",
+        },
       ],
     }),
-    dts(),
+    dts({ insertTypesEntry: true }),
   ],
   build: {
     lib: {
@@ -31,8 +39,8 @@ export default defineConfig({
       name: "MermaidPlugin",
       fileName: (format: string) =>
         format == "es"
-          ? `vitepress-plugin-mermaid.${format}.mjs`
-          : `vitepress-plugin-mermaid.${format}.js`,
+          ? `vitepress-plugin-twc-mermaid.${format}.mjs`
+          : `vitepress-plugin-twc-mermaid.${format}.js`,
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled

@@ -1,4 +1,5 @@
-import mermaid, { ExternalDiagramDefinition, MermaidConfig } from "mermaid";
+import mermaid from "mermaid";
+import type { ExternalDiagramDefinition, MermaidConfig } from "mermaid";
 
 export const init = async (externalDiagrams: ExternalDiagramDefinition[]) => {
   try {

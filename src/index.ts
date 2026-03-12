@@ -1,7 +1,7 @@
 import { type UserConfig } from "vitepress";
 import { MermaidMarkdown } from "./mermaid-markdown";
 import { MermaidPlugin, MermaidPluginConfig } from "./mermaid-plugin";
-import { MermaidConfig } from "mermaid";
+import type { MermaidConfig } from "mermaid";
 
 export { MermaidMarkdown } from "./mermaid-markdown";
 export { MermaidPlugin } from "./mermaid-plugin";
@@ -17,10 +17,10 @@ declare module "vitepress" {
 
 export const withMermaid = (config: UserConfig) => {
   if (!config.markdown) config.markdown = {};
-  const markdownConfigOriginal = config.markdown.config || (() => {});
-  config.markdown.config = (...args) => {
-    MermaidMarkdown(...args, config.mermaidPlugin);
-    markdownConfigOriginal(...args);
+  const markdownConfigOriginal = config.markdown.config;
+  config.markdown.config = async (md, ...rest) => {
+    MermaidMarkdown(md, config.mermaidPlugin);
+    if (markdownConfigOriginal) await markdownConfigOriginal(md, ...rest);
   };
 
   if (!config.vite) config.vite = {};
@@ -29,20 +29,17 @@ export const withMermaid = (config: UserConfig) => {
   if (!config.vite.optimizeDeps) config.vite.optimizeDeps = {};
   if (!config.vite.optimizeDeps.include) config.vite.optimizeDeps.include = [];
 
+  // cytoscape is still shipped as UMD and needs explicit pre-bundling
   config.vite.optimizeDeps.include = [
     ...config.vite.optimizeDeps.include,
-    "@braintree/sanitize-url",
-    "dayjs",
-    "debug",
     "cytoscape-cose-bilkent",
     "cytoscape",
   ];
+
   if (!config.vite.resolve) config.vite.resolve = {};
 
+  // cytoscape ships its UMD build by default; redirect to the ESM build
   const mermaidPluginAlias = {
-    "dayjs/plugin/advancedFormat.js": "dayjs/esm/plugin/advancedFormat",
-    "dayjs/plugin/customParseFormat.js": "dayjs/esm/plugin/customParseFormat",
-    "dayjs/plugin/isoWeek.js": "dayjs/esm/plugin/isoWeek",
     "cytoscape/dist/cytoscape.umd.js": "cytoscape/dist/cytoscape.esm.js",
   };
 
